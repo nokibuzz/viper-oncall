@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ViperOnCall</title>
+  <link rel="apple-touch-icon" href="/viper.png">
   <link id="favicon" rel="icon" type="image/svg+xml" href="/icon-unknown.svg">
   <link rel="stylesheet" href="/im.css">
   <script src="/im.js" defer></script>
@@ -11,7 +12,10 @@
 <body>
   <main>
     <header>
-      <img id="eye" src="/icon-unknown.svg" alt="" width="52" height="52">
+      <span class="viper">
+        <img src="/viper.png" alt="" width="52" height="52">
+        <img id="eye" src="/icon-unknown.svg" alt="" width="24" height="24">
+      </span>
       <div><h1>ViperOnCall</h1><p id="run">Loading…</p></div>
       <nav class="pages" aria-label="Pages"><a class="page incidents" href="/" aria-current="page">Incidents</a><a class="page daily" href="/daily">Daily</a><a class="page planning" href="/planning">Planning</a><a class="page grooming" href="/grooming">Grooming</a></nav>
       <button id="bell" aria-expanded="false" aria-controls="news">Notifications <span class="badge">0</span></button>

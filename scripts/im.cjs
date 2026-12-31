@@ -36,6 +36,7 @@ const defaultFile = join(homedir(),'.config','oncall-copilot','im.private.json')
 // The packaged application has its pages next to the program.
 const pages = [join(__dirname,'pages'),join(__dirname,'../src/main/resources/im')].find(existsSync);
 const assets = new Map([
+    ['/viper.png', ['viper.png','image/png']],
     ['/', ['index.html','text/html']], ['/im.js',['im.js','text/javascript']], ['/im.css',['im.css','text/css']], ['/icon.svg',['icon.svg','image/svg+xml']],
     ['/daily',['daily.html','text/html']], ['/daily.js',['daily.js','text/javascript']], ['/ceremony.css',['ceremony.css','text/css']],
     ['/grooming',['grooming.html','text/html']], ['/grooming.js',['grooming.js','text/javascript']],
