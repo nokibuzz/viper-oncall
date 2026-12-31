@@ -1,0 +1,14 @@
+{
+  "id": "70001",
+  "status": "current",
+  "title": "Sprint 24 planning",
+  "version": {
+    "number": 3
+  },
+  "body": {
+    "atlas_doc_format": {
+      "representation": "atlas_doc_format",
+      "value": "{\"type\": \"doc\", \"version\": 1, \"content\": [{\"type\": \"heading\", \"attrs\": {\"level\": 2}, \"content\": [{\"type\": \"text\", \"text\": \"Sprint goal\"}]}, {\"type\": \"paragraph\", \"content\": [{\"type\": \"text\", \"text\": \"Improve how staff review delivery history. DEMO-4 supports the sprint goal.\"}]}, {\"type\": \"heading\", \"attrs\": {\"level\": 2}, \"content\": [{\"type\": \"text\", \"text\": \"Out of scope\"}]}, {\"type\": \"paragraph\", \"content\": [{\"type\": \"text\", \"text\": \"DEMO-40 is outside this sprint goal.\"}]}]}"
+    }
+  }
+}

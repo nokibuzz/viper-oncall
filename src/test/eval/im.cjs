@@ -1,0 +1,145 @@
+'use strict';
+
+const {spawn} = require('node:child_process');
+const {once} = require('node:events');
+const {createInterface} = require('node:readline');
+const assert = require('node:assert/strict');
+
+async function main(){
+    const child=spawn(process.execPath,['scripts/im.cjs','--demo'],{stdio:['ignore','pipe','inherit']});
+    const lines=createInterface({input:child.stdout});
+    const closed=once(child,'exit');
+    const deadline=setTimeout(()=>child.kill(),10000);
+    try {
+        let origin;
+        for await(const line of lines){
+            if(line.startsWith('IM · demo · ')){origin=line.split(' · ').at(-1);break;}
+        }
+        assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/);
+        const api=async path=>(await fetch(origin+path)).json();
+        const post=(path,body,from=origin)=>fetch(origin+path,{method:'POST',headers:{Origin:from},body});
+        const wait=async()=>{
+            for(let attempt=0;attempt<30;attempt++){
+                const s=await api('/api/state');
+                if(s.last && !s.busy)return s;
+                await new Promise(resolve=>setTimeout(resolve,30));
+            }
+            throw Error('Review did not finish');
+        };
+        const before=await wait();
+        assert.equal(before.last.sourceReads,3);
+        assert.equal(before.last.costUsd,0);
+        assert.deepEqual(before.cards.map(card=>card.problem.split(' · ')[0]).sort(),['Alert','DEMO-1','DEMO-2','example-api','example-api','example-worker']);
+        const id=before.cards[0].id;
+        assert.equal((await post('/api/read?id='+id,undefined,'https://example.org')).status,403);
+        assert.equal((await post('/api/seen',JSON.stringify({ids:[id]}),'https://example.org')).status,403);
+        assert.equal((await post('/api/seen',JSON.stringify({ids:[id]}))).status,200);
+        const looked=(await api('/api/state')).cards.find(card=>card.id===id);
+        assert.deepEqual([Boolean(looked.seenAt),looked.readAt],[true,null]);
+        assert.deepEqual(before.cards.map(card=>card.tone).sort(),['other-high','prod','prod-high','prod-high','ticket','ticket']);
+        assert.equal((await post('/api/read?id='+id)).status,200);
+        assert.equal((await post('/api/draft?id='+id,JSON.stringify({text:'Summary\nSynthetic incident'}))).status,200);
+        assert.equal((await post('/api/run')).status,202);
+        const after=await wait();
+        assert.equal(after.last.newCount,0);
+        assert.equal(after.cards.length,6);
+        assert.ok(after.cards.find(card=>card.id===id).readAt);
+        assert.equal(after.cards.find(card=>card.id===id).draft,'Summary\nSynthetic incident');
+        const log=after.cards.find(card=>card.scope);
+        assert.equal((await post('/api/analyze?id='+log.id,undefined,'https://example.org')).status,403);
+        assert.equal((await post('/api/analyze?id='+log.id)).status,202);
+        const analyzed=(await wait()).cards.find(card=>card.id===log.id);
+        assert.match(analyzed.analysis.text,/Demo analysis/);
+        assert.equal((await post('/api/knowledge?id='+log.id,JSON.stringify({text:'Rešenje',confirmed:true}))).status,200);
+        assert.equal((await api('/api/state')).cards.find(card=>card.id===log.id).known.status,'confirmed');
+        assert.equal((await post('/api/read',JSON.stringify({ids:after.cards.map(card=>card.id)}))).status,200);
+        assert.ok((await api('/api/state')).cards.every(card=>card.readAt));
+        assert.equal((await api('/api/state')).eye,'closed');
+        const ticket=after.cards.find(card=>card.source==='Incident Board');
+        assert.equal((await post('/api/dismiss?id='+ticket.id)).status,200);
+        assert.equal((await api('/api/state')).cards.length,5);
+        assert.equal((await post('/api/restore?key='+ticket.identity)).status,200);
+        assert.equal((await api('/api/state')).cards.length,6);
+        assert.deepEqual((await api('/api/state')).environments.map(group=>group.name),['PROD','NON-PROD']);
+        assert.equal((await fetch(origin+'/api/overview')).status,403);
+        assert.equal((await fetch(origin+'/daily')).status,200);
+        assert.equal((await post('/api/daily/read',undefined,'https://example.org')).status,403);
+        assert.equal((await post('/api/daily/read')).status,200);
+        const daily=await api('/api/daily');
+        assert.equal(daily.model.questions.length>0,true);
+        assert.equal((await post('/api/daily/answer',JSON.stringify({id:daily.model.questions[0].id,value:'confirmed',note:'Yes'}))).status,200);
+        assert.match((await api('/api/daily')).notes,/→ Yes/);
+        assert.equal((await post('/api/daily/unknown','{}')).status,404);
+        assert.equal((await post('/api/daily/send','{}')).status,200);
+        assert.equal((await fetch(origin+'/planning')).status,200);
+        assert.equal((await post('/api/planning/read','{}','https://example.org')).status,403);
+        assert.equal((await post('/api/planning/read')).status,200);
+        assert.equal((await post('/api/planning/pick',JSON.stringify({key:'DEMO-41',chosen:true}))).status,200);
+        assert.match((await api('/api/planning')).notes,/DEMO-41/);
+        assert.equal((await fetch(origin+'/grooming')).status,200);
+        assert.equal((await post('/api/grooming/read','{}','https://example.org')).status,403);
+        assert.equal((await post('/api/grooming/read',JSON.stringify({link:'https://jira.example.invalid/issues/?filter=1'}))).status,200);
+        assert.equal((await post('/api/grooming/write',JSON.stringify({key:'DEMO-60'}))).status,502);
+        assert.equal((await post('/api/grooming/analyse',JSON.stringify({keys:['DEMO-60','DEMO-61']}))).status,200);
+        await new Promise(resolve=>setTimeout(resolve,50));
+        assert.equal((await post('/api/grooming/write',JSON.stringify({key:'DEMO-60'}))).status,200);
+        assert.deepEqual((await api('/api/grooming')).tickets.map(one=>[one.result.points,one.labelled]),[[3,true],[5,false]]);
+        assert.equal((await api('/api/grooming')).relation.order[0].key,'DEMO-61');
+        const panel=(await api('/api/state')).cards.find(card=>card.canFix);
+        assert.equal((await post('/api/fix?id='+panel.id,undefined,'https://example.org')).status,403);
+        assert.equal((await post('/api/fix?id='+log.id)).status,404);
+        assert.equal((await post('/api/fix?id='+panel.id)).status,202);
+        await new Promise(resolve=>setTimeout(resolve,50));
+        assert.equal((await api('/api/state')).cards.find(card=>card.id===panel.id).fix.status,'tested');
+        const bug=JSON.stringify({title:'T',description:'D',impact:'Low'}),find=async()=>(await api('/api/state')).cards.find(card=>card.id===panel.id);
+        assert.equal((await post('/api/work?id='+panel.id,bug,'https://example.org')).status,403);
+        assert.equal((await post('/api/work?id='+log.id,bug)).status,404);
+        assert.equal((await post('/api/work?id='+panel.id,JSON.stringify({title:'T',description:'D',impact:'Other'}))).status,400);
+        assert.equal((await post('/api/work?id='+panel.id,bug)).status,200);
+        assert.equal((await post('/api/work?id='+panel.id,bug)).status,404);
+        const step=(name,input={})=>post('/api/'+name+'?id='+panel.id,JSON.stringify(input));
+        assert.equal((await step('submit',{message:'m',files:[]})).status,400);
+        assert.equal((await post('/api/local?id='+panel.id,'{}','https://example.org')).status,403);
+        assert.equal((await step('local')).status,200);
+        assert.equal((await step('submit',{message:' ',files:[]})).status,400);
+        assert.equal((await step('submit',{message:'m',files:['Worker.java']})).status,200);
+        for(let i=0;i<60 && !(await find()).work.build;i++) await new Promise(resolve=>setTimeout(resolve,50));
+        assert.equal((await step('publish',{environment:'test.west',version:'0'})).status,400);
+        assert.equal((await step('publish',{environment:'test.west',version:'1.0.1'})).status,200);
+        assert.equal((await find()).work.publish.status,'running');
+        const check=environment=>post('/api/test?id='+panel.id,JSON.stringify({environment,steps:'Send one.'}));
+        assert.equal((await check('prod.west')).status,400);
+        assert.equal((await check('test.west')).status,202);
+        for(let i=0;i<40 && (await find()).work.tests[0].status==='watching';i++) await new Promise(resolve=>setTimeout(resolve,50));
+        const checked=await find();
+        assert.equal(checked.work.tests[0].status,'fixed');
+        assert.match(checked.report,/Verified: test.west/);
+        const same=(await api('/api/state')).cards.filter(card=>card.key===checked.key);
+        assert.deepEqual(same.map(card=>card.work?.tests[0].status),['fixed','fixed']);
+        assert.equal((await post('/api/develop?id='+panel.id,'{}','https://example.org')).status,403);
+        assert.equal((await step('develop',{environment:'test.west'})).status,200);
+        assert.equal((await step('publish',{environment:'test.west',version:'1.0.1'})).status,400);
+        for(let i=0;i<60 && (await find()).work.develop.status==='building';i++) await new Promise(resolve=>setTimeout(resolve,50));
+        assert.equal((await find()).work.publish.version,'1.1.0-develop.2');
+        const entry={text:'Text'};
+        assert.equal((await post('/api/knowledge?id='+log.id,JSON.stringify(entry))).status,502);
+        assert.equal((await post('/api/knowledge?id='+log.id,JSON.stringify({...entry,reopen:true}))).status,200);
+        const reopened=(await api('/api/state')).cards.find(card=>card.id===log.id);
+        assert.deepEqual([reopened.known.status,reopened.saved.status],['draft','draft']);
+        assert.equal((await post('/api/recover?id='+panel.id,undefined,'https://example.org')).status,403);
+        assert.equal((await post('/api/recover?id='+panel.id)).status,400);
+        const triage=(await api('/api/state')).cards;
+        const alert=triage.find(c=>c.problem.startsWith('Alert'));
+        assert.equal(alert.urgent,true);
+        assert.equal(alert.solution,'needs');
+        assert.equal((await post('/api/handling?id='+alert.id,JSON.stringify({value:'nonsense'}))).status,400);
+        assert.equal((await post('/api/handling?id='+alert.id,JSON.stringify({value:'escalated'}))).status,200);
+        assert.equal((await api('/api/state')).cards.find(c=>c.id===alert.id).handling.value,'escalated');
+        console.log('IM eval passed: startup, scope, cost, cross-origin rejection, seen, read receipt, draft, duplicate run, analysis, knowledge, group read, dismissal, restore and status');
+    } finally {
+        clearTimeout(deadline);
+        child.kill();
+        await closed;
+    }
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "id": "DEMO-L1",
+      "scope": {"service":"worker","environment":"prod","region":"west"},
+      "symptom":"DELAY",
+      "reference":"DEMO-guide-v2-p3",
+      "check":"Uporedi broj primljenih i završenih zahteva u istom intervalu.",
+      "confirmed":true
+    }
+  ],
+  "incidents": [
+    {
+      "id":"DEMO-I1",
+      "scope":{"service":"worker","environment":"prod","region":"west"},
+      "asOf":"2026-01-10T10:10:00Z",
+      "readings":[
+        {"source":"GRAFANA","ref":"metric-1","at":"2026-01-10T10:06:00Z","signal":"ALERT","symptom":"DELAY"},
+        {"source":"VICTORIA_LOGS","ref":"log-1","at":"2026-01-10T10:07:00Z","signal":"ALERT","symptom":"DELAY"},
+        {"source":"INCIDENT_BOARD","ref":"case-1","at":"2026-01-10T10:08:00Z","signal":"CRITICAL_TICKET","symptom":"DELAY"}
+      ],
+      "expected":{"open":true,"urgent":true,"conflict":false,"coverage":"Unknown","lesson":"DEMO-L1"}
+    },
+    {
+      "id":"DEMO-I2",
+      "scope":{"service":"portal","environment":"prod","region":"west"},
+      "asOf":"2026-01-11T09:10:00Z",
+      "readings":[
+        {"source":"ARGO","ref":"app-1","at":"2026-01-11T09:09:00Z","signal":"GREEN_CHECK","symptom":null},
+        {"source":"INCIDENT_BOARD","ref":"case-2","at":"2026-01-11T09:10:00Z","signal":"TICKET","symptom":"ACCESS"}
+      ],
+      "expected":{"open":true,"urgent":false,"conflict":true,"coverage":"Review","lesson":null}
+    },
+    {
+      "id":"DEMO-I3",
+      "scope":{"service":"portal","environment":"test","region":"west"},
+      "asOf":"2026-01-11T09:10:00Z",
+      "readings":[
+        {"source":"GRAFANA","ref":"metric-2","at":"2026-01-11T09:08:00Z","signal":"GREEN_CHECK","symptom":null}
+      ],
+      "expected":{"open":false,"urgent":false,"conflict":false,"coverage":"Green check","lesson":null}
+    },
+    {
+      "id":"DEMO-I4",
+      "scope":{"service":"portal","environment":"prod","region":"east"},
+      "asOf":"2026-01-11T09:10:00Z",
+      "readings":[],
+      "expected":{"open":false,"urgent":false,"conflict":false,"coverage":"Unknown","lesson":null}
+    }
+  ],
+  "history":[
+    {"id":"DEMO-H1","sprint":"S1","pattern":"filter","initial":3,"agreed":5,
+     "reason":"Provera i na starom formatu.","started":"2026-01-10T08:00:00Z","finished":"2026-01-11T10:00:00Z","loggedMinutes":180},
+    {"id":"DEMO-H2","sprint":"S2","pattern":"filter","initial":5,"agreed":5,
+     "reason":"Dodatni regresioni testovi.","started":"2026-01-24T09:00:00Z","finished":"2026-01-24T15:15:00Z","loggedMinutes":240}
+  ],
+  "tickets":[
+    {"id":"DEMO-T1","pattern":"filter","asOf":"2026-02-07T09:00:00Z","type":"Story","title":"Filter istorije",
+     "description":"Filtriraj istoriju po statusu.\nAcceptance criteria:\n- Prazna lista bez poklapanja",
+     "components":["portal"],"subtasks":0,"blockers":[],"related":["DEMO-H1"],"initial":3,"expected":{"points":5}},
+    {"id":"DEMO-T2","pattern":"filter","asOf":"2026-02-07T09:00:00Z","type":"Story","title":"Izvoz",
+     "description":"Dodaj izvoz.\nAcceptance criteria:\n- Datoteka je čitljiva",
+     "components":["portal"],"subtasks":0,"blockers":["DEMO-Z"],"related":[],"initial":3,"expected":{"points":null}}
+  ]
+}

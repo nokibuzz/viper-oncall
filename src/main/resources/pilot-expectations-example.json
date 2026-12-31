@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "checkpoints": [
+    {
+      "asOf": "2026-01-10T10:04:00Z",
+      "acceptedEvidence": [
+        "checks:check-1"
+      ],
+      "duplicates": 0,
+      "deferred": 7,
+      "issues": [
+        {
+          "row": 6,
+          "reason": "MISSING_MAPPING"
+        },
+        {
+          "row": 7,
+          "reason": "AMBIGUOUS_MAPPING"
+        }
+      ],
+      "cases": [],
+      "coverage": [
+        {
+          "scope": {
+            "service": "sync-worker",
+            "environment": "prod",
+            "region": "west"
+          },
+          "state": "Green check"
+        },
+        {
+          "scope": {
+            "service": "sync-worker",
+            "environment": "test",
+            "region": "west"
+          },
+          "state": "Unknown"
+        },
+        {
+          "scope": {
+            "service": "billing",
+            "environment": "prod",
+            "region": "west"
+          },
+          "state": "Unknown"
+        },
+        {
+          "scope": {
+            "service": "checkout",
+            "environment": "prod",
+            "region": "west"
+          },
+          "state": "Unknown"
+        }
+      ]
+    },
+    {
+      "asOf": "2026-01-10T10:07:00Z",
+      "acceptedEvidence": [
+        "checks:check-1",
+        "alerts:alert-1",
+        "alerts:alert-2"
+      ],
+      "duplicates": 0,
+      "deferred": 3,
+      "issues": [
+        {
+          "row": 6,
+          "reason": "MISSING_MAPPING"
+        },
+        {
+          "row": 7,
+          "reason": "AMBIGUOUS_MAPPING"
+        },
+        {
+          "row": 9,
+          "reason": "CONFLICTING_EVENT_ID"
+        },
+        {
+          "row": 10,
+          "reason": "CONFLICTING_EVENT_ID"
+        }
+      ],
+      "cases": [
+        {
+          "caseId": "IMPORT:sync-worker:prod:west:queue-1",
+          "evidenceId": "alerts:alert-1",
+          "classification": "CHECK_NEEDED",
+          "conflict": false,
+          "userImpact": "UNVERIFIED",
+          "reference": {
+            "articleId": "sample-delay",
+            "revision": 1,
+            "paragraph": 1
+          }
+        },
+        {
+          "caseId": "IMPORT:sync-worker:test:west:queue-1",
+          "evidenceId": "alerts:alert-2",
+          "classification": "CHECK_NEEDED",
+          "conflict": false,
+          "userImpact": "UNVERIFIED",
+          "reference": {
+            "articleId": "sample-delay",
+            "revision": 1,
+            "paragraph": 1
+          }
+        }
+      ],
+      "coverage": [
+        {
+          "scope": {
+            "service": "sync-worker",
+            "environment": "prod",
+            "region": "west"
+          },
+          "state": "Review"
+        },
+        {
+          "scope": {
+            "service": "sync-worker",
+            "environment": "test",
+            "region": "west"
+          },
+          "state": "Unknown"
+        },
+        {
+          "scope": {
+            "service": "billing",
+            "environment": "prod",
+            "region": "west"
+          },
+          "state": "Unknown"
+        },
+        {
+          "scope": {
+            "service": "checkout",
+            "environment": "prod",
+            "region": "west"
+          },
+          "state": "Unknown"
+        }
+      ]
+    },
+    {
+      "asOf": "2026-01-10T10:10:00Z",
+      "acceptedEvidence": [
+        "checks:check-1",
+        "alerts:alert-1",
+        "alerts:alert-2",
+        "tracker:ticket-1"
+      ],
+      "duplicates": 1,
+      "deferred": 1,
+      "issues": [
+        {
+          "row": 6,
+          "reason": "MISSING_MAPPING"
+        },
+        {
+          "row": 7,
+          "reason": "AMBIGUOUS_MAPPING"
+        },
+        {
+          "row": 9,
+          "reason": "CONFLICTING_EVENT_ID"
+        },
+        {
+          "row": 10,
+          "reason": "CONFLICTING_EVENT_ID"
+        }
+      ],
+      "cases": [
+        {
+          "caseId": "IMPORT:sync-worker:prod:west:queue-1",
+          "evidenceId": "alerts:alert-1",
+          "classification": "CHECK_NEEDED",
+          "conflict": true,
+          "userImpact": "UNVERIFIED",
+          "reference": {
+            "articleId": "sample-delay",
+            "revision": 1,
+            "paragraph": 1
+          }
+        },
+        {
+          "caseId": "IMPORT:sync-worker:test:west:queue-1",
+          "evidenceId": "alerts:alert-2",
+          "classification": "CHECK_NEEDED",
+          "conflict": false,
+          "userImpact": "UNVERIFIED",
+          "reference": {
+            "articleId": "sample-delay",
+            "revision": 1,
+            "paragraph": 1
+          }
+        }
+      ],
+      "coverage": [
+        {
+          "scope": {
+            "service": "sync-worker",
+            "environment": "prod",
+            "region": "west"
+          },
+          "state": "Review"
+        },
+        {
+          "scope": {
+            "service": "sync-worker",
+            "environment": "test",
+            "region": "west"
+          },
+          "state": "Unknown"
+        },
+        {
+          "scope": {
+            "service": "billing",
+            "environment": "prod",
+            "region": "west"
+          },
+          "state": "Unknown"
+        },
+        {
+          "scope": {
+            "service": "checkout",
+            "environment": "prod",
+            "region": "west"
+          },
+          "state": "Unknown"
+        }
+      ]
+    }
+  ]
+}

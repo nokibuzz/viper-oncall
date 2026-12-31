@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+exec node --use-system-ca "$(dirname "$0")/im.cjs" "$@"

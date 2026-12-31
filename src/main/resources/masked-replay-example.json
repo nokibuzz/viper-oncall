@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "asOf": "2026-01-10T10:10:00Z",
+  "mappings": [
+    {
+      "to": {
+        "service": "sync-worker",
+        "environment": "prod",
+        "region": "west"
+      },
+      "from": {
+        "source": "tracker",
+        "scope": {
+          "service": "worker-ticket",
+          "environment": "prod",
+          "region": "west"
+        }
+      }
+    },
+    {
+      "to": {
+        "service": "sync-worker",
+        "environment": "prod",
+        "region": "west"
+      },
+      "from": {
+        "source": "alerts",
+        "scope": {
+          "service": "worker-alert",
+          "environment": "prod",
+          "region": "west"
+        }
+      }
+    },
+    {
+      "to": {
+        "service": "sync-worker",
+        "environment": "prod",
+        "region": "west"
+      },
+      "from": {
+        "source": "checks",
+        "scope": {
+          "service": "worker-check",
+          "environment": "prod",
+          "region": "west"
+        }
+      }
+    },
+    {
+      "to": {
+        "service": "sync-worker",
+        "environment": "test",
+        "region": "west"
+      },
+      "from": {
+        "source": "alerts",
+        "scope": {
+          "service": "worker-alert",
+          "environment": "test",
+          "region": "west"
+        }
+      }
+    },
+    {
+      "to": {
+        "service": "billing",
+        "environment": "prod",
+        "region": "west"
+      },
+      "from": {
+        "source": "alerts",
+        "scope": {
+          "service": "ambiguous-alert",
+          "environment": "prod",
+          "region": "west"
+        }
+      }
+    },
+    {
+      "to": {
+        "service": "checkout",
+        "environment": "prod",
+        "region": "west"
+      },
+      "from": {
+        "source": "alerts",
+        "scope": {
+          "service": "ambiguous-alert",
+          "environment": "prod",
+          "region": "west"
+        }
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "alert-1",
+      "origin": {
+        "source": "alerts",
+        "scope": {
+          "service": "worker-alert",
+          "environment": "prod",
+          "region": "west"
+        }
+      },
+      "reference": "ref-alert-1",
+      "caseKey": "queue-1",
+      "signal": "ALERT",
+      "symptom": "DELAY",
+      "occurredAt": "2026-01-10T10:05:00Z",
+      "receivedAt": "2026-01-10T10:05:00Z"
+    },
+    {
+      "id": "alert-2",
+      "origin": {
+        "source": "alerts",
+        "scope": {
+          "service": "worker-alert",
+          "environment": "test",
+          "region": "west"
+        }
+      },
+      "reference": "ref-alert-2",
+      "caseKey": "queue-1",
+      "signal": "ALERT",
+      "symptom": "DELAY",
+      "occurredAt": "2026-01-10T10:06:00Z",
+      "receivedAt": "2026-01-10T10:06:00Z"
+    },
+    {
+      "id": "ticket-1",
+      "origin": {
+        "source": "tracker",
+        "scope": {
+          "service": "worker-ticket",
+          "environment": "prod",
+          "region": "west"
+        }
+      },
+      "reference": "ref-ticket-1",
+      "caseKey": "queue-1",
+      "signal": "TICKET",
+      "symptom": "DELAY",
+      "occurredAt": "2026-01-10T10:03:00Z",
+      "receivedAt": "2026-01-10T10:08:00Z"
+    },
+    {
+      "id": "check-1",
+      "origin": {
+        "source": "checks",
+        "scope": {
+          "service": "worker-check",
+          "environment": "prod",
+          "region": "west"
+        }
+      },
+      "reference": "ref-check-1",
+      "caseKey": null,
+      "signal": "GREEN_CHECK",
+      "symptom": null,
+      "occurredAt": "2026-01-10T10:01:00Z",
+      "receivedAt": "2026-01-10T10:02:00Z"
+    },
+    {
+      "id": "alert-1",
+      "origin": {
+        "source": "alerts",
+        "scope": {
+          "service": "worker-alert",
+          "environment": "prod",
+          "region": "west"
+        }
+      },
+      "reference": "ref-alert-1",
+      "caseKey": "queue-1",
+      "signal": "ALERT",
+      "symptom": "DELAY",
+      "occurredAt": "2026-01-10T10:05:00Z",
+      "receivedAt": "2026-01-10T10:09:00Z"
+    },
+    {
+      "id": "unmapped",
+      "origin": {
+        "source": "alerts",
+        "scope": {
+          "service": "worker-alert",
+          "environment": "prod",
+          "region": "east"
+        }
+      },
+      "reference": "ref-unmapped",
+      "caseKey": "queue-1",
+      "signal": "ALERT",
+      "symptom": "DELAY",
+      "occurredAt": "2026-01-10T10:04:00Z",
+      "receivedAt": "2026-01-10T10:04:00Z"
+    },
+    {
+      "id": "ambiguous",
+      "origin": {
+        "source": "alerts",
+        "scope": {
+          "service": "ambiguous-alert",
+          "environment": "prod",
+          "region": "west"
+        }
+      },
+      "reference": "ref-ambiguous",
+      "caseKey": "queue-1",
+      "signal": "ALERT",
+      "symptom": "DELAY",
+      "occurredAt": "2026-01-10T10:04:00Z",
+      "receivedAt": "2026-01-10T10:04:00Z"
+    },
+    {
+      "id": "future-receipt",
+      "origin": {
+        "source": "alerts",
+        "scope": {
+          "service": "worker-alert",
+          "environment": "prod",
+          "region": "west"
+        }
+      },
+      "reference": "ref-future-receipt",
+      "caseKey": "queue-2",
+      "signal": "ALERT",
+      "symptom": "DELAY",
+      "occurredAt": "2026-01-10T10:07:00Z",
+      "receivedAt": "2026-01-10T10:11:00Z"
+    },
+    {
+      "id": "conflict",
+      "origin": {
+        "source": "tracker",
+        "scope": {
+          "service": "worker-ticket",
+          "environment": "prod",
+          "region": "west"
+        }
+      },
+      "reference": "ref-a",
+      "caseKey": "queue-1",
+      "signal": "TICKET",
+      "symptom": "DELAY",
+      "occurredAt": "2026-01-10T10:05:00Z",
+      "receivedAt": "2026-01-10T10:05:00Z"
+    },
+    {
+      "id": "conflict",
+      "origin": {
+        "source": "tracker",
+        "scope": {
+          "service": "worker-ticket",
+          "environment": "prod",
+          "region": "west"
+        }
+      },
+      "reference": "ref-b",
+      "caseKey": "queue-1",
+      "signal": "TICKET",
+      "symptom": "DELAY",
+      "occurredAt": "2026-01-10T10:05:00Z",
+      "receivedAt": "2026-01-10T10:06:00Z"
+    }
+  ]
+}

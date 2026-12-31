@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "jiraConfigFile": "/absolute/private/path/jira.private.json",
+  "confluence": {
+    "baseUrl": "https://example.atlassian.net",
+    "pageId": "70001",
+    "goalHeading": "Sprint goal",
+    "minimumPageVersion": 1,
+    "reuseJiraToken": false
+  },
+  "gitlab": {
+    "baseUrl": "https://gitlab.example.invalid",
+    "projectIds": [12],
+    "maxMergeRequestsPerProject": 25
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "asOf": "2026-04-22T10:15:00Z",
+  "mappings": [
+    {
+      "from": {
+        "source": "checks",
+        "scope": {
+          "service": "customer-portal",
+          "environment": "prod",
+          "region": "west"
+        }
+      },
+      "to": {
+        "service": "customer-portal",
+        "environment": "prod",
+        "region": "west"
+      }
+    },
+    {
+      "from": {
+        "source": "monitor",
+        "scope": {
+          "service": "customer-portal",
+          "environment": "prod",
+          "region": "west"
+        }
+      },
+      "to": {
+        "service": "customer-portal",
+        "environment": "prod",
+        "region": "west"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "login-check",
+      "origin": {
+        "source": "checks",
+        "scope": {
+          "service": "customer-portal",
+          "environment": "prod",
+          "region": "west"
+        }
+      },
+      "reference": "ref-login-check",
+      "caseKey": null,
+      "signal": "GREEN_CHECK",
+      "symptom": null,
+      "occurredAt": "2026-04-22T10:12:00Z",
+      "receivedAt": "2026-04-22T10:12:00Z"
+    },
+    {
+      "id": "login-alert",
+      "origin": {
+        "source": "monitor",
+        "scope": {
+          "service": "customer-portal",
+          "environment": "prod",
+          "region": "west"
+        }
+      },
+      "reference": "ref-login-alert",
+      "caseKey": "portal-login",
+      "signal": "ALERT",
+      "symptom": "ACCESS",
+      "occurredAt": "2026-04-22T10:13:00Z",
+      "receivedAt": "2026-04-22T10:13:00Z"
+    }
+  ]
+}

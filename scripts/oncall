@@ -1,0 +1,74 @@
+#!/bin/sh
+set -eu
+invocation_directory=$PWD
+cd "$(dirname "$0")/.."
+case "${1:-}" in
+    learn) main=imports.LearningReview ;;
+    board) main=shift.BoardServer ;;
+    replay-file) main=imports.MaskedReplay ;;
+    pilot) main=imports.PilotReview ;;
+    jira-review) main=imports.JiraReview ;;
+    sprint-review) main=imports.SprintReview ;;
+    demo) main=Demo ;;
+    check-config) main=io.LocalConfig ;;
+    *) echo "Usage: scripts/oncall {learn|board|demo|check-config|replay-file|pilot|jira-review|sprint-review} [Maven options]" >&2; exit 2 ;;
+esac
+shift
+input=
+format=
+expectations=
+absolute_input() {
+    case "$1" in
+        /*) printf '%s\n' "$1" ;;
+        *) printf '%s/%s\n' "$invocation_directory" "$1" ;;
+    esac
+}
+case "$main" in
+    imports.LearningReview)
+        case "${1:-}" in
+            --example) input=$1; shift ;;
+            --html|--init|--accept|--revise)
+                format=$1
+                shift
+                if [ "$1" = --example ]; then input=$1; else input=$(absolute_input "$1"); fi
+                shift
+                if [ "$format" = --accept ] || [ "$format" = --revise ]; then
+                    review_id=$1
+                    revision=$2
+                    shift 2
+                fi ;;
+            *) input=$(absolute_input "${1:?Missing directory or --example}"); shift ;;
+        esac ;;
+    imports.MaskedReplay|imports.PilotReview|imports.JiraReview|imports.SprintReview)
+        if { [ "$main" = imports.JiraReview ] || [ "$main" = imports.SprintReview ]; } && [ "${1:-}" = --markdown ]; then
+            format=$1
+            shift
+        fi
+        if [ "${1:-}" = --example ]; then
+            input=$1
+            shift
+        else
+            if [ "$#" -lt 1 ] || { [ "$main" = imports.PilotReview ] && [ "$#" -lt 2 ]; }; then
+                echo "Usage: scripts/oncall pilot <bundle.json expectations.json | --example> [-o]" >&2
+                echo "Usage: scripts/oncall replay-file <bundle.json | --example> [-o]" >&2
+                echo "Usage: scripts/oncall jira-review [--markdown] <external-config.json | --example> [-o]" >&2
+                echo "Usage: scripts/oncall sprint-review [--markdown] <external-config.json | --example> [-o]" >&2
+                exit 2
+            fi
+            input=$(absolute_input "$1")
+            shift
+            if [ "$main" = imports.PilotReview ]; then
+                expectations=$(absolute_input "$1")
+                shift
+            fi
+        fi
+        ;;
+esac
+mvn "$@" -q compile org.apache.maven.plugins:maven-dependency-plugin:3.11.0:build-classpath \
+    -DincludeScope=runtime -Dmdep.outputFile=target/classpath
+set --
+if [ -n "$format" ]; then set -- "$format"; fi
+if [ -n "$input" ]; then set -- "$@" "$input"; fi
+if [ -n "${review_id:-}" ]; then set -- "$@" "$review_id" "$revision"; fi
+if [ -n "$expectations" ]; then set -- "$@" "$expectations"; fi
+exec java -cp "target/classes:$(cat target/classpath)" "io.github.nokibuzz.oncall.$main" "$@"

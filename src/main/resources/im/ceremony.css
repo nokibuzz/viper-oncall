@@ -1,0 +1,35 @@
+.part{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin:2rem 0 .5rem}.part h2{flex:1}
+#steps{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:.4rem;background:var(--bg);padding:.6rem 0;border-bottom:1px solid var(--line)}
+#steps a{color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.18rem .8rem;background:var(--panel)}
+#steps a:hover{border-color:var(--accent)}#steps strong{margin-inline-start:.35rem;color:var(--needs)}
+section{scroll-margin-top:3.5rem}#gaps{color:var(--warn);padding-inline-start:1.2rem}
+.switch{display:flex}.switch button:first-child{border-radius:9px 0 0 9px}.switch button:last-child{border-radius:0 9px 9px 0;border-inline-start:0}
+.switch button[aria-pressed=true]{background:var(--raised);font-weight:600}
+.person{margin-top:1.3rem}.person>h3{color:var(--text);font-size:1.02rem;margin-bottom:.35rem}.person>h3 small{display:inline;margin-inline-start:.6rem;font-weight:400}
+article.ticket{--tone:var(--line);padding:.6rem .9rem}article.ticket.work{--tone:var(--accent)}article.ticket.blocked{--tone:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:.15rem .6rem;align-items:baseline}.row .name{flex:1;min-width:14rem}.row a{white-space:nowrap;font-weight:600}
+.sub{margin:.45rem 0 0 .4rem;padding-inline-start:.8rem;border-inline-start:2px solid var(--line)}.sub.blocked{border-color:var(--bad)}
+.state{font-size:.8rem;border-radius:6px;padding:.02em .5em;background:var(--raised);white-space:nowrap}.state.work{color:var(--accent)}.state.blocked{color:var(--bad);font-weight:600}
+.news{font-size:.86rem;margin-top:.2rem}.blocker{font-size:.88rem;margin-top:.25rem;color:var(--bad)}.blocker q{color:var(--text)}.muted{color:var(--muted)}
+.question{margin-top:.45rem;padding:.4rem .7rem;border-radius:9px;background:color-mix(in srgb,var(--needs) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--needs) 35%,var(--line))}
+.question.confirmed,.question.open{background:none;border-color:var(--line)}.question .actions{margin-top:.3rem}.question input{flex:1;min-width:12rem;padding:.25rem .6rem}
+.task{margin-top:.5rem;border:1px solid var(--line);border-inline-start:4px solid var(--work);border-radius:10px;padding:.5rem .8rem}.task textarea{min-height:5rem}
+#ask{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}#ask h3{width:100%}#ask input{flex:1;padding:.3rem .7rem}
+.plan{display:grid;grid-template-columns:auto 1fr;gap:.1rem .7rem;padding:.5rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.plan>input{margin-top:.35rem}
+.plan input[type=text]{width:100%;box-sizing:border-box;padding:.25rem .6rem;margin-top:.3rem}.caution{color:var(--warn);font-size:.86rem}
+#text{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;overflow-wrap:anywhere}
+#incidentList a,#releaseList a,#blockers a,.sub a,#saved a{color:var(--accent)}
+.row button{font-size:.8rem;padding:.05rem .55rem;color:var(--muted)}
+#goal{width:100%;box-sizing:border-box;padding:.4rem .8rem}
+#sums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin:.8rem 0}
+#sums div{display:flex;flex-direction:column;padding:.6rem .9rem;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+#sums strong{font-size:1.8rem;line-height:1.1;font-variant-numeric:tabular-nums}#sums span{color:var(--muted);font-size:.86rem}
+#sums .over{border-color:var(--bad)}#sums .over strong{color:var(--bad)}#sums .fits strong{color:var(--accent)}
+#checks ul{margin:.2rem 0;padding-inline-start:1.2rem}#checks li{margin:.15rem 0}
+#capacity{display:flex;flex-wrap:wrap;gap:.8rem;margin:.6rem 0}#capacity label{font-size:.86rem;color:var(--muted)}
+#capacity input{display:block;width:6.5rem;box-sizing:border-box;padding:.25rem .5rem}.left{font-size:.86rem;color:var(--muted)}.left input{width:4rem;padding:.1rem .4rem}
+#content .plan a,#away a,#saved a{color:var(--accent)}
+#source{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}#source input{flex:1;min-width:16rem;padding:.4rem .8rem}
+.groom{padding:.7rem 1rem}.groom .row strong{white-space:nowrap}.groom .differs{color:var(--warn)}.groom h4{margin:.7rem 0 .1rem}
+.groom ul{margin:0;padding-inline-start:1.2rem}.groom li{margin:.15rem 0;overflow-wrap:anywhere}.groom .actions{margin-top:.6rem}.groom .row a{color:var(--accent)}
+#relation ul,#questions ul{margin:.2rem 0;padding-inline-start:1.2rem}#relation li,#questions li{margin:.2rem 0}#relation a,#questions a{color:var(--accent);font-weight:600}

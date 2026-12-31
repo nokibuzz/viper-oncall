@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planning</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="stylesheet" href="/im.css">
+  <link rel="stylesheet" href="/ceremony.css">
+  <script src="/common.js" defer></script>
+  <script src="/planning.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>Planning</h1><p id="run">Loading…</p></div>
+      <nav class="pages" aria-label="Pages"><a class="page incidents" href="/">Incidents</a><a class="page daily" href="/daily">Daily</a><a class="page planning" href="/planning" aria-current="page">Planning</a><a class="page grooming" href="/grooming">Grooming</a></nav>
+      <button id="read" class="primary" title="Reads the sprints, ready tickets and the planning page. Changes nothing.">Read board</button>
+    </header>
+    <div id="notice" role="status" hidden></div>
+    <ul id="gaps" hidden></ul>
+    <div id="content" hidden>
+      <div class="part"><h2 id="name"></h2><label>Sprint <select id="sprint"></select></label></div>
+      <input id="goal" maxlength="500" placeholder="Sprint goal" aria-label="Sprint goal">
+      <div id="sums"></div>
+      <div id="checks"></div>
+      <section><div class="part"><h2>Capacity</h2></div><p id="formula"></p><div id="capacity"></div><p id="away" class="meta"></p></section>
+      <section><div class="part"><h2>From the previous sprint</h2></div><div id="carried"></div></section>
+      <section><div class="part"><h2>New in this sprint</h2></div><div id="fresh"></div></section>
+      <section><div class="part"><h2>Ready for work</h2><a id="picked" class="page planning" target="_blank" rel="noreferrer" hidden>Open chosen in Jira</a></div>
+        <p class="meta">Tick a ticket to count it. The tool moves nothing: add the chosen tickets to the sprint in Jira.</p><div id="ready"></div></section>
+      <section><div class="part"><h2>Notes</h2><div class="actions"><button id="copy">Copy</button><button id="finish" class="primary"></button></div></div>
+        <p id="saved" class="meta"></p><pre id="text"></pre></section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+[
+  {
+    "id":"sample-shift","revision":1,"collection":"Incident management","title":"Run a shift and hand over open work",
+    "keywords":"guidelines smena predaja handoff daily roles incident manager",
+    "body":"Check coverage across production and test. Missing readings stay unknown. Watch for new reports while the owner investigates.\n\nConfirm the service, scope and impact with the reporter. Record one owner for a confirmed incident. Keep contradictory evidence visible.\n\nAt handoff list unanswered reports, unresolved dependencies, changes in impact, latest progress and the next person to check. Include monitoring gaps and external backlog items.",
+    "source":"Training guide · Shift responsibilities","owner":"Shift lead"
+  },
+  {
+    "id":"sample-access","revision":1,"collection":"Troubleshooting","title":"Sign-in fails while HTTP checks pass",
+    "keywords":"login access sign in pristup prijava dozvole green dashboard",
+    "body":"Trace one affected request using its time, environment and a masked reference. A health check may skip the entire user sign-in flow.\n\nIf the request never arrived, ask the identity team to check upstream access. If it reached the application, compare the response and permissions with a successful request.\n\nConfirm a complete sign-in with the affected user before proposing recovery.",
+    "source":"Training guide · Access checks","owner":"Service owner"
+  },
+  {
+    "id":"sample-delay","revision":1,"collection":"Troubleshooting","title":"Growing backlog and stalled processing",
+    "keywords":"lag kasnjenje kasni pending worker delay red queue sync",
+    "body":"Compare incoming and completed jobs for the same service, region and interval. Confirm the counters are fresh.\n\nIf nothing finishes, check active workers and dependency failures. Ask the service owner to verify recent changes and the approved recovery procedure.\n\nLook for resumed completions and a falling backlog. Check the end-to-end delay with affected users.",
+    "source":"Training guide · Worker throughput","owner":"Service owner"
+  },
+  {
+    "id":"sample-escalation","revision":1,"collection":"Incident management","title":"Assess impact and escalation",
+    "keywords":"urgent hitno uticaj prioritet severity eskalacija P1 critical",
+    "body":"Check how many users are blocked, which environments are affected and whether there is a workaround. Bring possible critical impact to the shift lead immediately.\n\nVerify the escalation route and timing against current policy. Keep priority provisional when impact is uncertain. Revisit it when new evidence arrives.",
+    "source":"Training guide · Escalation","owner":"Shift lead"
+  },
+  {
+    "id":"sample-recovery","revision":1,"collection":"Incident management","title":"Verify recovery or development handoff",
+    "keywords":"resolution closure oporavak zatvaranje development task",
+    "body":"For technical recovery, verify a fresh end-to-end check and confirmation that user impact ended. Record any remaining uncertainty.\n\nFor a development handoff, capture the linked work item and accepting team. Keep any continuing impact visible. A handoff alone cannot establish recovery.",
+    "source":"Training guide · Outcomes","owner":"Shift lead"
+  },
+  {
+    "id":"sample-alert","revision":1,"collection":"Troubleshooting","title":"Investigate a latency alert",
+    "keywords":"slow search sporo odziv alert alarm latency ticket",
+    "body":"Check request volume and response times over comparable intervals. Verify environment, release and downstream timings.\n\nLook for an existing case and owner. Check filter coverage and the timestamp of the last ticket refresh before treating an alert as untracked.",
+    "source":"Training guide · Latency","owner":"Service owner"
+  },
+  {
+    "id":"sample-decision","revision":1,"collection":"Engineering","title":"Record an architecture decision",
+    "keywords":"adr arhitektura odluka design tradeoffs",
+    "body":"Write down the decision and the constraint that motivated it. List the alternatives considered under the same criteria.\n\nRecord consequences, the owner, a reference to supporting evidence and the condition that would lead the team to review the decision.",
+    "source":"Example engineering handbook · Decisions","owner":"Engineering"
+  }
+]

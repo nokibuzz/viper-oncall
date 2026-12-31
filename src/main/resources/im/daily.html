@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="stylesheet" href="/im.css">
+  <link rel="stylesheet" href="/ceremony.css">
+  <script src="/common.js" defer></script>
+  <script src="/daily.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>Daily</h1><p id="run">Loading…</p></div>
+      <nav class="pages" aria-label="Pages"><a class="page incidents" href="/">Incidents</a><a class="page daily" href="/daily" aria-current="page">Daily</a><a class="page planning" href="/planning">Planning</a><a class="page grooming" href="/grooming">Grooming</a></nav>
+      <button id="read" class="primary" title="Reads the sprint board, incidents and release tickets from Jira. Changes nothing.">Read board</button>
+    </header>
+    <div id="notice" role="status" hidden></div>
+    <ul id="gaps" hidden></ul>
+    <div id="content" hidden>
+      <nav id="steps" aria-label="Parts of the daily"></nav>
+      <section id="board">
+        <div class="part"><h2>Sprint board</h2>
+          <div class="switch" role="group" aria-label="Group by"><button data-view="story">By story</button><button data-view="person">By person</button></div></div>
+        <p id="sprint" class="meta"></p>
+        <div id="blockers"></div>
+        <div id="groups"></div>
+        <form id="ask">
+          <h3>Another question</h3>
+          <input name="text" maxlength="300" placeholder="What has to be confirmed?" aria-label="Question" required>
+          <select name="who" aria-label="Person"></select>
+          <button>Add question</button>
+        </form>
+      </section>
+      <section id="incidents"><div class="part"><h2>Incident board</h2></div><div id="incidentList"></div></section>
+      <section id="release"><div class="part"><h2>Release plan for today</h2><label>Release owner <select id="owner"></select></label></div>
+        <p class="meta">Tick what goes out today. The plan stays on this computer until you finish the daily. It releases nothing.</p>
+        <div id="releaseList"></div></section>
+      <section id="notes"><div class="part"><h2>Notes</h2><div class="actions"><button id="copy">Copy</button><button id="finish" class="primary"></button></div></div>
+        <p id="saved" class="meta"></p><pre id="text"></pre></section>
+      <section id="channel"><div class="part"><h2>Teams message</h2><button id="teams" title="Posts this message to the configured channel. Everyone there can read it."></button></div>
+        <p id="sending" class="meta"></p><pre id="message"></pre></section>
+    </div>
+  </main>
+</body>
+</html>

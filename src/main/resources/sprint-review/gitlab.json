@@ -1,0 +1,32 @@
+[
+  {
+    "iid": 21,
+    "project_id": 12,
+    "state": "opened",
+    "title": "DEMO-4 Delivery-history filter",
+    "source_branch": "feature/demo-4-history",
+    "draft": false,
+    "detailed_merge_status": "ci_must_pass",
+    "updated_at": "2026-04-22T10:13:00Z"
+  },
+  {
+    "iid": 22,
+    "project_id": 12,
+    "state": "opened",
+    "title": "DEMO-6 Explore saving layout",
+    "source_branch": "feature/demo-6-layout",
+    "draft": true,
+    "detailed_merge_status": "draft_status",
+    "updated_at": "2026-04-22T10:11:00Z"
+  },
+  {
+    "iid": 23,
+    "project_id": 12,
+    "state": "opened",
+    "title": "DEMO-40 Unrelated work",
+    "source_branch": "feature/demo-40-report",
+    "draft": false,
+    "detailed_merge_status": "mergeable",
+    "updated_at": "2026-04-22T10:10:00Z"
+  }
+]

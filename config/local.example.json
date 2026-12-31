@@ -1,0 +1,18 @@
+{
+  "documents": {
+    "plan": "/absolute/path/to/plan.md",
+    "policy": "/absolute/path/to/policy.md"
+  },
+  "sources": [
+    {"name": "example", "url": "https://example.invalid/metrics"}
+  ],
+  "rules": [
+    {
+      "source": "policy",
+      "section": "Example",
+      "version": "draft",
+      "owner": "unassigned",
+      "confirmedOn": null
+    }
+  ]
+}

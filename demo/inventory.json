@@ -1,0 +1,12 @@
+[
+  {
+    "service": "event-worker",
+    "environment": "prod",
+    "region": "west"
+  },
+  {
+    "service": "event-worker",
+    "environment": "test",
+    "region": "west"
+  }
+]

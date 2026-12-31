@@ -1,0 +1,19 @@
+{
+  "name": "viper-oncall",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Local incident management desk for the person on call",
+  "engines": {"node": ">=22.15"},
+  "bin": {"viper-oncall": "scripts/im.cjs"},
+  "scripts": {
+    "demo": "scripts/im --demo",
+    "start": "scripts/im --live",
+    "setup": "scripts/im --init",
+    "check": "scripts/im --check",
+    "test": "node --test src/test/js/*.test.cjs",
+    "package": "scripts/package"
+  },
+  "dependencies": {"@modelcontextprotocol/sdk": "^1.32.3"},
+  "devDependencies": {"esbuild": "^0.28.2"}
+}

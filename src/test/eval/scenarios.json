@@ -1,0 +1,36 @@
+{
+  "replay": [
+    {"id":"prod-stall", "step":0, "question":"Proveri sync-worker", "cases":["IM-44"], "target":"IM-44", "kind":"DELAY", "assessment":"Conflicting signals · cause unverified", "dashboard":"http-worker", "notice":true, "environment":"prod"},
+    {"id":"access-report", "step":0, "question":"Proveri access-portal", "cases":["IM-42"], "target":"IM-42", "kind":"REPORT", "assessment":"Conflicting signals · cause unverified", "dashboard":"obs-0", "notice":true},
+    {"id":"test-alert", "step":0, "question":"IM-41 test", "cases":["IM-41"], "target":"IM-41", "kind":"ALERT", "environment":"test", "assessment":"Investigation pending"},
+    {"id":"healthy-peer", "step":0, "question":"Proveri billing", "cases":[], "coverage":"Green check"},
+    {"id":"no-export-telemetry", "step":0, "question":"Proveri exports", "cases":[], "coverage":"Unknown"},
+    {"id":"missing-telemetry-lag-query", "step":0, "question":"Ima li lag na exports?", "cases":[], "coverage":"Unknown"},
+    {"id":"wrong-environment", "step":0, "question":"Proveri sync-worker test", "cases":[]},
+    {"id":"wrong-region", "step":0, "question":"Proveri sync-worker east", "cases":[]},
+    {"id":"unknown-incident", "step":1, "question":"Status incidenta IM-999", "cases":[]},
+    {"id":"unknown-worker", "step":0, "question":"Lag za mystery-worker", "cases":[]},
+    {"id":"selected-context", "step":0, "question":"Proveri ovo", "context":"IM-42", "cases":["IM-42"]},
+    {"id":"urgent-checkout", "step":1, "question":"IM-43", "cases":["IM-43"], "target":"IM-43", "kind":"CRITICAL", "urgent":true, "notice":true},
+    {"id":"continuing-stall", "step":4, "question":"Koji servis ima lag?", "cases":["IM-44"], "target":"IM-44", "notice":true, "kind":"DELAY"},
+    {"id":"worker-recovery", "step":6, "question":"Proveri sync-worker", "cases":["IM-44"], "target":"IM-44", "kind":"RECOVERED", "assessment":"Recovery evidence · verify user impact", "canResolve":false},
+    {"id":"handoff-distinct-from-recovery", "step":3, "question":"IM-41", "cases":["IM-41"], "target":"IM-41", "kind":"WORK_ACCEPTED", "canHandoff":true, "canResolve":false},
+    {"id":"backlog-in-handoff", "step":4, "question":"Proveri exports", "cases":[], "dailyContains":"TASK-30"},
+    {"id":"recorded-handoff", "after":"test-handoff", "question":"IM-41", "cases":["IM-41"], "target":"IM-41", "outcome":"Development handoff · TASK-27 accepted by development", "canResolve":false},
+    {"id":"recorded-recovery", "after":"access-resolved", "question":"IM-42", "cases":["IM-42"], "target":"IM-42", "outcome":"Recovery and end of impact verified", "canResolve":false},
+    {"id":"stale-portal", "step":9, "question":"Proveri access-portal", "cases":["IM-42"], "target":"IM-42", "kind":"REPORT", "assessment":"Incomplete coverage", "coverage":"Unknown", "dashboard":null, "canResolve":false, "classification":"CHECK_NEEDED", "outcome":null, "latestNotice":"Possible recurrence · New report · check impact and reply · access-portal / prod"}
+  ],
+  "knowledge": [
+    {"id":"serbian-lag", "query":"Kako da proverim kašnjenje?", "article":"sample-delay"},
+    {"id":"unaccented-lag", "query":"kasnjenje", "article":"sample-delay"},
+    {"id":"access-guide", "query":"upstream access permissions", "article":"sample-access", "paragraph":2},
+    {"id":"worker-dependency", "query":"active workers dependency failures", "article":"sample-delay", "paragraph":2},
+    {"id":"recovery-evidence", "query":"development handoff accepting team", "article":"sample-recovery", "paragraph":2},
+    {"id":"external-work", "query":"unanswered reports monitoring gaps", "article":"sample-shift", "paragraph":3},
+    {"id":"escalation", "query":"escalation route timing", "article":"sample-escalation", "paragraph":2},
+    {"id":"non-incident-topic", "query":"arhitektura", "article":"sample-decision"},
+    {"id":"outside-collection", "query":"arhitektura", "collection":"Troubleshooting", "article":null},
+    {"id":"question-without-subject", "query":"Kako da proverim?", "article":null},
+    {"id":"unknown-topic", "query":"optical calibration", "article":null}
+  ]
+}

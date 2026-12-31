@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grooming</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="stylesheet" href="/im.css">
+  <link rel="stylesheet" href="/ceremony.css">
+  <script src="/common.js" defer></script>
+  <script src="/grooming.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>Grooming</h1><p id="run">Loading…</p></div>
+      <nav class="pages" aria-label="Pages"><a class="page incidents" href="/">Incidents</a><a class="page daily" href="/daily">Daily</a><a class="page planning" href="/planning">Planning</a><a class="page grooming" href="/grooming" aria-current="page">Grooming</a></nav>
+    </header>
+    <div id="notice" role="status" hidden></div>
+    <form id="source"><input id="link" maxlength="4000" placeholder="Jira link: board, filter, epic or ticket" aria-label="Jira link"><button id="read" class="primary" title="Reads the tickets. Changes nothing.">Read tickets</button></form>
+    <div id="content" hidden>
+      <div class="part"><h2 id="name"></h2><div class="actions"><button id="analyse" class="primary"></button><button id="stop" hidden>Stop</button><button id="compare">Compare tickets</button><button id="writeAll"></button></div></div>
+      <p id="about" class="meta"></p>
+      <section id="relation" hidden></section>
+      <section id="prepare" hidden><div class="part"><h2>Find out before the grooming</h2><button id="copyPrepare">Copy</button></div><div id="questions"></div></section>
+      <div class="part"><h2>Tickets</h2></div>
+      <div id="tickets"></div>
+    </div>
+  </main>
+</body>
+</html>

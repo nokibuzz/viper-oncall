@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ViperOnCall</title>
+  <link id="favicon" rel="icon" type="image/svg+xml" href="/icon-unknown.svg">
+  <link rel="stylesheet" href="/im.css">
+  <script src="/im.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img id="eye" src="/icon-unknown.svg" alt="" width="52" height="52">
+      <div><h1>ViperOnCall</h1><p id="run">Loading…</p></div>
+      <nav class="pages" aria-label="Pages"><a class="page incidents" href="/" aria-current="page">Incidents</a><a class="page daily" href="/daily">Daily</a><a class="page planning" href="/planning">Planning</a><a class="page grooming" href="/grooming">Grooming</a></nav>
+      <button id="bell" aria-expanded="false" aria-controls="news">Notifications <span class="badge">0</span></button>
+      <button id="help" aria-expanded="false" aria-controls="guide">Guide</button>
+      <button id="sources" aria-expanded="false" aria-controls="coverage">Sources</button>
+      <button id="now" class="primary">Check now</button>
+    </header>
+    <p id="connection" role="status"></p>
+    <div id="working" role="status" hidden></div>
+    <div id="snoozed" role="status" hidden></div>
+    <div id="notice" role="status" hidden></div>
+    <div id="toasts" role="status" aria-label="New problems"></div>
+    <section id="news" aria-label="Notifications" hidden></section>
+    <section id="guide" aria-label="Guide" hidden></section>
+    <ul id="coverage" aria-label="Sources" hidden></ul>
+    <section id="incidents">
+    <div class="toolbar">
+      <div id="tiles" aria-label="Show"></div>
+      <nav id="chips" aria-label="Environment"></nav>
+      <div class="controls">
+        <input id="find" type="search" placeholder="Search problem, component or error" aria-label="Search incidents">
+        <label>Group by
+          <select id="group">
+            <option value="environment">environment</option>
+            <option value="component">component</option>
+            <option value="both">environment and component</option>
+            <option value="none">same problem</option>
+          </select>
+        </label>
+        <label>Component <select id="component"></select></label>
+        <label><input type="checkbox" id="unread"> unread only</label>
+        <label>Ignore non-prod incidents
+          <select id="snooze">
+            <option value="">off</option>
+            <option value="30m">30 min</option>
+            <option value="1h">1 h</option>
+            <option value="2h">2 h</option>
+            <option value="day">whole day</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div id="cards"></div>
+    </section>
+    <details id="hidden" class="usage" hidden>
+      <summary></summary>
+      <ul></ul>
+    </details>
+    <details class="usage">
+      <summary>Cost of checks</summary>
+      <ul id="usage"></ul>
+    </details>
+  </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Run before every commit and push. It looks at each file that Git would publish.
+set -eu
+cd "$(dirname "$0")/.."
+for path in .env .env.local secrets.env config/local.json config/im.json config/jira.json config/im.private.json notes.json src/main/resources/notes.json \
+            team-guidelines.md docs/notes.private.md private/input.json demo/real.jsonl target/report.md logs/app.log src/main/resources/.env node_modules/x; do
+    git check-ignore -q --no-index "$path" || { echo "Missing ignore rule for $path" >&2; exit 1; }
+done
+if [ -n "$(git ls-files --cached --ignored --exclude-standard)" ]; then
+    echo "Ignored paths are already in the index. Review git ls-files -ci --exclude-standard." >&2; exit 1
+fi
+exec node scripts/check-public.cjs

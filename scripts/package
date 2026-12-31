@@ -1,0 +1,46 @@
+#!/bin/sh
+# Builds a ZIP that a colleague can install without this source code.
+#   scripts/package [--config folder] [--guide START-HERE.md] [--out folder] [--shared NAME,NAME]
+# --config holds im.example.json, sources.example.json and secrets.example.env with the addresses of a company.
+# --shared names the values of a shared team account that may be filled in. Personal tokens never belong there.
+# Keep such a folder outside this repository. Without it the package has the sample configuration.
+set -eu
+invoked=$PWD
+root=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
+absolute() { case "$1" in /*) printf '%s\n' "$1" ;; *) printf '%s/%s\n' "$invoked" "$1" ;; esac; }
+config=$root/config guide=$root/docs/SETUP.md out=$root/target shared=
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --config) config=$(absolute "$2") ;;
+        --guide) guide=$(absolute "$2") ;;
+        --out) out=$(absolute "$2") ;;
+        --shared) shared=$2 ;;
+        *) echo "Usage: scripts/package [--config folder] [--guide file] [--out folder] [--shared NAME,NAME]" >&2; exit 2 ;;
+    esac
+    shift 2
+done
+cd "$root"
+[ -x node_modules/.bin/esbuild ] || { echo "Run npm ci first." >&2; exit 1; }
+staging=$(mktemp -d)
+trap 'rm -rf "$staging"' EXIT HUP INT TERM
+kit=$staging/viper-oncall
+mkdir -p "$kit/app/config" "$kit/app/pages" "$out"
+node_modules/.bin/esbuild scripts/im.cjs --bundle --platform=node --target=node22 --minify --legal-comments=none --log-level=warning --metafile="$staging/meta.json" --outfile="$kit/app/viper-oncall.cjs"
+cp src/main/resources/im/* "$kit/app/pages/"
+for name in im.example.json sources.example.json secrets.example.env; do cp "$config/$name" "$kit/app/config/$name"; done
+# A template must not carry a token, except the shared ones that were named. Only names are printed.
+filled=$(sed -nE 's/^[[:space:]]*(export[[:space:]]+)?([A-Za-z0-9_]+)[[:space:]]*=[[:space:]]*[^[:space:]].*/\2/p' "$kit/app/config/secrets.example.env")
+for name in $filled; do
+    case ",$shared," in *",$name,"*) ;; *) echo "secrets.example.env has a value for $name. Remove it." >&2; exit 1 ;; esac
+done
+cp scripts/kit/launcher "$kit/app/launcher"
+cp scripts/kit/install.sh "$kit/install.sh"
+cp "$guide" "$kit/START-HERE.md"
+cp LICENSE "$kit/LICENSE"
+node scripts/kit/licenses.cjs "$staging/meta.json" "$kit/THIRD-PARTY-LICENSES.txt"
+date -u '+%Y-%m-%d %H:%M UTC' > "$kit/app/VERSION"
+chmod +x "$kit/install.sh" "$kit/app/launcher"
+rm -f "$out/viper-oncall.zip"
+(cd "$staging" && zip -q -r -X "$out/viper-oncall.zip" viper-oncall)
+(cd "$out" && shasum -a 256 viper-oncall.zip > viper-oncall.zip.sha256)
+printf '%s\n' "$out/viper-oncall.zip"

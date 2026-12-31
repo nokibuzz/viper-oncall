@@ -1,0 +1,173 @@
+{
+  "ai": "claude",
+  "sourcesFile": "~/.config/oncall-copilot/sources.private.json",
+  "timeZone": "Etc/UTC",
+  "workStart": "09:00",
+  "workEnd": "17:00",
+  "port": 8742,
+  "staleDays": 5,
+  "environments": [
+    {
+      "name": "PROD",
+      "members": [
+        "prod.west"
+      ]
+    },
+    {
+      "name": "NON-PROD",
+      "members": [
+        "test.west",
+        "stage.west"
+      ]
+    }
+  ],
+  "waitingStatuses": [
+    "Pending Confirmation",
+    "Pending RFC",
+    "Pending 3rd party"
+  ],
+  "criticalPriorities": [
+    "Highest"
+  ],
+  "pausedSources": [],
+  "knowledge": [],
+  "confluence": {
+    "parentId": "70001"
+  },
+  "coordination": {
+    "title": "On-call Copilot – who is working",
+    "minutes": 60
+  },
+  "daily": {
+    "boardId": "1",
+    "project": "DEMO",
+    "time": "10:00",
+    "pointsField": "customfield_10001",
+    "blockedStatuses": [
+      "Blocked",
+      "On Hold"
+    ],
+    "releaseStatuses": [
+      "Pending Release"
+    ],
+    "releaseSprint": 2,
+    "closedIncidentsJql": "project = HELP AND statusCategory = Done",
+    "notesParentId": "70002",
+    "teams": {
+      "envFile": "~/.config/oncall-copilot/secrets.env",
+      "urlName": "TEAMS_WEBHOOK_URL",
+      "replyUrlName": "TEAMS_REPLY_WEBHOOK_URL"
+    }
+  },
+  "planning": {
+    "readySprint": 3,
+    "sprintField": "customfield_10002",
+    "focusFactor": 0.7,
+    "pagesParentId": "70003",
+    "notesParentId": "70004"
+  },
+  "grooming": {
+    "label": "AI-groomed",
+    "template": [
+      "Story Description",
+      "Acceptance Criteria"
+    ],
+    "skillFiles": []
+  },
+  "scanLogs": false,
+  "grafana": [
+    {
+      "name": "prod",
+      "environment": "PROD",
+      "url": "https://grafana-mcp.example.invalid",
+      "webUrl": "https://grafana.example.invalid",
+      "user": "reader",
+      "envFile": "~/.config/oncall-copilot/secrets.env",
+      "passwordName": "GRAFANA_PASS",
+      "alertFolder": "team",
+      "checks": [
+        {
+          "title": "Service not running",
+          "datasource": "prometheus-uid",
+          "expr": "up{job=\"example\"} == 0"
+        }
+      ],
+      "dashboard": "dashboard-uid",
+      "panels": [
+        {
+          "title": "Critical errors",
+          "rule": "any"
+        },
+        {
+          "title": "Errors",
+          "rule": "rise"
+        }
+      ]
+    }
+  ],
+  "deploy": {
+    "url": "https://gitlab.example.invalid/",
+    "envFile": "~/.config/oncall-copilot/secrets.env",
+    "tokenName": "GITLAB_PAT",
+    "repositories": "~/projects",
+    "services": "group/services",
+    "projects": {
+      "prod.west": "group/deploy/prod",
+      "test.west": "group/deploy/test",
+      "stage.west": "group/deploy/stage"
+    }
+  },
+  "jenkins": {
+    "url": "https://jenkins.example.invalid/",
+    "folder": "job/team",
+    "envFile": "~/.config/oncall-copilot/secrets.env",
+    "userName": "JENKINS_USERNAME",
+    "tokenName": "JENKINS_API_TOKEN"
+  },
+  "fixes": {
+    "repositories": "~/projects",
+    "folder": "~/.local/share/oncall-copilot/fixes",
+    "productionBranch": "main"
+  },
+  "tickets": {
+    "project": "DEMO",
+    "sprintField": "customfield_10002",
+    "branchFrom": "main",
+    "folder": "~/.local/share/oncall-copilot/work",
+    "publish": [
+      "test.west"
+    ],
+    "bug": {
+      "type": "Bug",
+      "sprint": 1,
+      "impactField": "customfield_10003",
+      "impacts": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "fields": {}
+    },
+    "sub": {
+      "type": "Sub-task"
+    },
+    "release": {
+      "type": "Task",
+      "sprint": 2,
+      "link": "Relates"
+    }
+  },
+  "analysis": {},
+  "snyk": {
+    "url": "https://snyk.example.invalid",
+    "org": "00000000-0000-4000-8000-000000000000",
+    "envFile": "~/.config/oncall-copilot/secrets.env",
+    "tokenName": "SNYK_TOKEN",
+    "reporter": "security-reports",
+    "project": "DEMO",
+    "parent": {
+      "project": "group/services/shared-parent",
+      "branch": "main"
+    }
+  }
+}

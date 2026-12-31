@@ -1,0 +1,18 @@
+#!/bin/sh
+# ViperOnCall. Without a command it starts the desk and opens it in the browser.
+set -eu
+app=$(CDPATH= cd "$(dirname "$0")" && pwd)
+node=$(cat "$app/node-path" 2>/dev/null || true)
+[ -x "$node" ] || node=$(command -v node || true)
+[ -n "$node" ] || { echo "Node 22.15 or newer is needed." >&2; exit 1; }
+run() { exec "$node" --use-system-ca "$app/viper-oncall.cjs" "$@"; }
+command=${1:-start}
+[ "$#" -eq 0 ] || shift
+case "$command" in
+    start) export ONCALL_OPEN=1; run --live "$@" ;;
+    demo) export ONCALL_OPEN=1; run --demo ;;
+    setup) run --init "$@" ;;
+    check) run --check "$@" ;;
+    version) cat "$app/VERSION" ;;
+    *) echo "Usage: viper-oncall [start | demo | check [--ai-call] | setup [--ai claude|cursor] | version]"; [ "$command" = help ] || exit 2 ;;
+esac

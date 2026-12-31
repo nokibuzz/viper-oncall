@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "baseUrl": "https://example.atlassian.net",
+  "jql": "filter = 12345 ORDER BY key ASC",
+  "maxIssues": 50,
+  "includeDescriptions": true,
+  "incidentTypeIds": [
+    "10001"
+  ],
+  "criticalPriorityIds": [
+    "1"
+  ],
+  "routes": [
+    {
+      "label": "scope-portal-prod",
+      "scope": {
+        "service": "customer-portal",
+        "environment": "prod",
+        "region": "west"
+      },
+      "symptom": "ACCESS"
+    },
+    {
+      "label": "scope-portal-test",
+      "scope": {
+        "service": "customer-portal",
+        "environment": "test",
+        "region": "west"
+      },
+      "symptom": "ACCESS"
+    }
+  ],
+  "correlationLabelPrefix": "corr-",
+  "alertsFile": null,
+  "blockingLinkNames": [
+    "is blocked by"
+  ]
+}

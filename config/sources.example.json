@@ -1,0 +1,17 @@
+{
+  "victoria": {
+    "endpoint": "https://logs-mcp.example.invalid/mcp",
+    "envFile": "~/.config/oncall-copilot/secrets.env",
+    "team": "demo",
+    "kafkaEnvironments": [
+      "prod.west",
+      "test.west"
+    ]
+  },
+  "jira": {
+    "origin": "https://example.atlassian.net",
+    "filterId": "12345",
+    "dashboard": "123",
+    "envFile": "~/.config/oncall-copilot/secrets.env"
+  }
+}
